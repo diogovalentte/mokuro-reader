@@ -5,13 +5,16 @@ WORKDIR /app
 COPY . .
 
 RUN npm install && \
-    npm i -D @sveltejs/adapter-node@5
+    npm i -D @sveltejs/adapter-node@6
 
 RUN sed -i -E \
       -e "s|import adapter from '@sveltejs/adapter-[a-z]+';|import adapter from '@sveltejs/adapter-node';|" \
       -e "s|adapter\(\{[^}]*\}\)|adapter()|" \
-      svelte.config.js && \
-    grep -q "@sveltejs/adapter-node" svelte.config.js
+      vite.config.ts && \
+    grep -q "@sveltejs/adapter-node" vite.config.ts && \
+    sed -i "s|const STATIC_DIRS = \['.vercel/output/static', 'build'\];|const STATIC_DIRS = ['build/client'];|" \
+      scripts/check-service-worker.mjs && \
+    grep -q "'build/client'" scripts/check-service-worker.mjs
 
 RUN npm run build
 

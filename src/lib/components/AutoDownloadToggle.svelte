@@ -1,8 +1,11 @@
 <script lang="ts">
   import { Toggle } from 'flowbite-svelte';
   import { get } from 'svelte/store';
-  import { unifiedCloudManager } from '$lib/util/sync/unified-cloud-manager';
-  import { autoDownloadNewVolumes, setAutoDownloadNewVolumes } from '$lib/util/sync/auto-download';
+  import { unifiedCloudManager } from '#lib/util/sync/unified-cloud-manager.js';
+  import {
+    autoDownloadNewVolumes,
+    setAutoDownloadNewVolumes
+  } from '#lib/util/sync/auto-download.js';
 
   function onToggle(event: Event) {
     const enabled = (event.currentTarget as HTMLInputElement).checked;

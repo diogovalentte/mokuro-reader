@@ -1,8 +1,8 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { get, writable, type Readable } from 'svelte/store';
-import type { VolumeMetadata } from '$lib/types';
-import { normalizeVolumeTitleKey } from '$lib/metadata/series-key';
-import { needsDownload } from '$lib/catalog/volume-state';
+import type { VolumeMetadata } from '#lib/types/index.js';
+import { normalizeVolumeTitleKey } from '#lib/metadata/series-key.js';
+import { needsDownload } from '#lib/catalog/volume-state.js';
 
 /**
  * Auto-download of NEW cloud volumes, opt-in and per device.
@@ -207,10 +207,10 @@ async function runAfterListing(): Promise<void> {
     { isMetadataOnly }
   ] = await Promise.all([
     import('./unified-cloud-manager'),
-    import('$lib/catalog/db'),
-    import('$lib/catalog/placeholders'),
-    import('$lib/metadata/series-index'),
-    import('$lib/catalog/volume-state')
+    import('#lib/catalog/db.js'),
+    import('#lib/catalog/placeholders.js'),
+    import('#lib/metadata/series-index.js'),
+    import('#lib/catalog/volume-state.js')
   ]);
 
   const listing = get(unifiedCloudManager.cloudFiles);
@@ -235,6 +235,6 @@ async function runAfterListing(): Promise<void> {
   if (toQueue.length === 0) return;
 
   console.log(`[AutoDownload] Queueing ${toQueue.length} new cloud volume(s)`);
-  const { queueSeriesVolumes } = await import('$lib/util/download-queue');
+  const { queueSeriesVolumes } = await import('#lib/util/download-queue.js');
   queueSeriesVolumes(toQueue);
 }

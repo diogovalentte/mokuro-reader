@@ -6,7 +6,7 @@ const refreshFromChanges = vi.fn(async () => 'unchanged');
 const getActiveProvider = vi.fn(() => ({ type: 'webdav' }));
 
 vi.mock('./auto-download', () => ({ onCloudListingSettled: () => onCloudListingSettled() }));
-vi.mock('$lib/util/sync/cache-manager', () => ({
+vi.mock('#lib/util/sync/cache-manager.js', () => ({
   cacheManager: {
     fetchAll: () => fetchAll(),
     allFiles: { subscribe: vi.fn() },
@@ -15,10 +15,10 @@ vi.mock('$lib/util/sync/cache-manager', () => ({
     getAllFiles: vi.fn(() => [])
   }
 }));
-vi.mock('$lib/util/sync/provider-manager', () => ({
+vi.mock('#lib/util/sync/provider-manager.js', () => ({
   providerManager: { getActiveProvider: () => getActiveProvider() }
 }));
-vi.mock('$lib/util/sync/unified-sync-service', () => ({
+vi.mock('#lib/util/sync/unified-sync-service.js', () => ({
   unifiedSyncService: { isSyncing: { subscribe: vi.fn() }, syncProvider: vi.fn() }
 }));
 

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { writable } from 'svelte/store';
-import type { VolumeMetadata } from '$lib/types';
+import type { VolumeMetadata } from '#lib/types/index.js';
 
 type Listed = {
   provider: string;
@@ -15,12 +15,12 @@ const localRows: VolumeMetadata[] = [];
 const queueSeriesVolumes = vi.fn();
 
 vi.mock('./unified-cloud-manager', () => ({ unifiedCloudManager: { cloudFiles } }));
-vi.mock('$lib/catalog/db', () => ({ db: { volumes: { toArray: async () => localRows } } }));
-vi.mock('$lib/metadata/series-index', () => ({ listSeriesIndexes: async () => [] }));
-vi.mock('$lib/util/download-queue', () => ({
+vi.mock('#lib/catalog/db.js', () => ({ db: { volumes: { toArray: async () => localRows } } }));
+vi.mock('#lib/metadata/series-index.js', () => ({ listSeriesIndexes: async () => [] }));
+vi.mock('#lib/util/download-queue.js', () => ({
   queueSeriesVolumes: (v: VolumeMetadata[]) => queueSeriesVolumes(v)
 }));
-vi.mock('$lib/catalog/cloud-ocr-upgrade', () => ({ enqueueCloudOcrUpgrade: vi.fn() }));
+vi.mock('#lib/catalog/cloud-ocr-upgrade.js', () => ({ enqueueCloudOcrUpgrade: vi.fn() }));
 
 import { onCloudListingSettled, setAutoDownloadNewVolumes } from './auto-download';
 
